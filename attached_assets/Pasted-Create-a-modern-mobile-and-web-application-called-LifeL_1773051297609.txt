@@ -1,0 +1,96 @@
+Create a modern mobile and web application called "LifeLine Ambulance".
+
+The app should work similar to Rapido or Uber but for booking ambulances and emergency medical transport.
+
+Main Concept:
+Users can book an ambulance instantly or schedule it for hospital-to-hospital transfer.
+
+Core Features:
+
+1. User Registration & Login
+- User signup/login using phone number or email
+- Patient profile with basic medical information
+
+2. Ambulance Booking System
+- Book ambulance instantly (Emergency Mode)
+- Schedule ambulance for later
+- Enter pickup hospital and destination hospital
+Example: Bansal Hospital Sagar → Bansal Hospital Bhopal
+
+3. Live Location Tracking
+- Google Maps integration
+- Show nearby ambulances
+- Real-time tracking like Rapido/Uber
+- Show estimated arrival time
+
+4. Ambulance Type Selection
+- Basic Ambulance
+- ICU Ambulance
+- Cardiac Ambulance
+- Neonatal Ambulance
+
+5. Medical Staff Options
+User can select required staff:
+- Doctor
+- Nurse
+- Paramedic
+
+6. Medical Equipment Selection
+Display available equipment inside ambulance:
+- Ventilator
+- Oxygen Cylinder
+- Cardiac Monitor
+- Defibrillator
+- Stretcher
+
+7. Ambulance Quality & Safety
+- Verified driver
+- Trained medical staff
+- Ambulance rating system
+- Emergency priority booking
+
+8. Price Estimation
+Show fare before booking based on:
+- Distance
+- Ambulance type
+- Staff included
+
+9. Emergency Button
+One-click emergency booking.
+
+10. Hospital Database
+Include hospital directory for cities.
+
+11. Notifications
+Booking confirmation
+Ambulance arriving alert
+Trip completed notification
+
+12. Payment System
+- UPI
+- Card
+- Cash
+
+13. Admin Panel
+- Manage ambulances
+- Manage drivers and medical staff
+- View bookings
+- Track live ambulances
+
+Design Requirements:
+- Clean medical theme (White + Blue)
+- UI similar to Rapido/Uber
+- Map based interface
+- Mobile-first responsive design
+
+Tech Stack:
+Frontend: Flutter / React Native
+Backend: Python (Flask or Django)
+Database: Firebase or MySQL
+Maps: Google Maps API
+
+Additional AI Feature:
+Add an AI module that suggests the best ambulance type based on patient's condition.
+
+Goal:
+Build a full working prototype of a smart emergency ambulance booking platform.
