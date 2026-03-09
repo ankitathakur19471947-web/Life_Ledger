@@ -9,11 +9,18 @@ import { useLocation } from "wouter";
 import { useCreateBooking } from "@/hooks/use-bookings";
 import { useAiRecommendation } from "@/hooks/use-ai";
 import { useAuth } from "@/hooks/use-auth";
-import { ArrowLeft, Sparkles, Loader2, Ambulance as AmbulanceIcon, ActivitySquare } from "lucide-react";
+import { ArrowLeft, Sparkles, Loader2, Ambulance as AmbulanceIcon, ActivitySquare, Hospital, MapPin, Clock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 
 const AMBULANCE_TYPES = ["Basic", "ICU", "Cardiac", "Neonatal"];
+
+const TOP_HOSPITALS = [
+  { id: 1, name: "Lilavati Hospital", city: "Mumbai", address: "Bandra, Mumbai", rating: 4.8 },
+  { id: 2, name: "Fortis Hospital", city: "Mumbai", address: "Mulund, Mumbai", rating: 4.7 },
+  { id: 3, name: "Apollo Hospital", city: "Mumbai", address: "Navi Mumbai", rating: 4.9 },
+  { id: 4, name: "Max Healthcare", city: "Mumbai", address: "Thane, Mumbai", rating: 4.6 },
+];
 
 export default function BookingFlow() {
   const [step, setStep] = useState(1);
@@ -116,25 +123,55 @@ export default function BookingFlow() {
                 
                 <div className="space-y-4 bg-white p-5 rounded-2xl shadow-sm border border-border">
                   <div className="space-y-2">
-                    <Label className="text-muted-foreground text-xs uppercase tracking-wider">Pickup Location</Label>
+                    <Label className="text-muted-foreground text-xs uppercase tracking-wider flex items-center gap-1">
+                      <MapPin className="w-3 h-3" /> Pickup Location
+                    </Label>
                     <Input 
                       placeholder="Current Location / Hospital Name" 
                       className="h-12 bg-slate-50 border-transparent focus-visible:ring-primary/20"
                       value={formData.pickupAddress}
                       onChange={(e) => setFormData({...formData, pickupAddress: e.target.value})}
                     />
+                    {/* Quick Hospital Selector */}
+                    <div className="grid grid-cols-2 gap-2 mt-2">
+                      {TOP_HOSPITALS.slice(0, 2).map(h => (
+                        <button
+                          key={h.id}
+                          onClick={() => setFormData({...formData, pickupAddress: h.name})}
+                          className="text-xs p-2 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-left transition-colors"
+                        >
+                          <p className="font-semibold text-foreground">{h.name}</p>
+                          <p className="text-muted-foreground">{h.city}</p>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                   
                   <div className="h-px bg-border w-full my-2" />
                   
                   <div className="space-y-2">
-                    <Label className="text-muted-foreground text-xs uppercase tracking-wider">Dropoff Location</Label>
+                    <Label className="text-muted-foreground text-xs uppercase tracking-wider flex items-center gap-1">
+                      <Hospital className="w-3 h-3" /> Destination Hospital
+                    </Label>
                     <Input 
                       placeholder="Destination Hospital / Address" 
                       className="h-12 bg-slate-50 border-transparent focus-visible:ring-primary/20"
                       value={formData.dropoffAddress}
                       onChange={(e) => setFormData({...formData, dropoffAddress: e.target.value})}
                     />
+                    {/* Hospital Quick Select */}
+                    <div className="grid grid-cols-2 gap-2 mt-2">
+                      {TOP_HOSPITALS.slice(2).map(h => (
+                        <button
+                          key={h.id}
+                          onClick={() => setFormData({...formData, dropoffAddress: h.name})}
+                          className="text-xs p-2 rounded-lg bg-green-50 hover:bg-green-100 border border-green-200 text-left transition-colors"
+                        >
+                          <p className="font-semibold text-foreground">{h.name}</p>
+                          <p className="text-muted-foreground">{h.city}</p>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 

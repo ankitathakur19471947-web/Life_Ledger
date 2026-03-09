@@ -2,13 +2,18 @@ import { useAuth } from "@/hooks/use-auth";
 import { AppLayout } from "@/components/AppLayout";
 import { MapPlaceholder } from "@/components/MapUI";
 import { Button } from "@/components/ui/button";
-import { AlertCircle, CalendarClock, Phone } from "lucide-react";
+import { AlertCircle, CalendarClock, Phone, MapPin, Star, Clock, Users } from "lucide-react";
 import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 
 export default function Home() {
   const { user } = useAuth();
   const [, setLocation] = useLocation();
+
+  const nearbyAmbulances = [
+    { id: 1, name: "LifeLine Alpha", type: "ICU", driver: "Rajesh Kumar", rating: 4.9, eta: "3 mins", lat: "19.0760", lng: "72.8777" },
+    { id: 2, name: "LifeLine Beta", type: "Cardiac", driver: "Priya Singh", rating: 5.0, eta: "5 mins", lat: "19.0890", lng: "72.8610" },
+  ];
 
   return (
     <AppLayout>
@@ -20,15 +25,37 @@ export default function Home() {
 
         {/* Content Overlay */}
         <div className="relative z-10 flex flex-col h-full justify-between pointer-events-none">
-          {/* Top greeting */}
+          {/* Top greeting & nearby ambulances */}
           <motion.div 
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="p-6 pointer-events-auto"
+            className="p-4 pointer-events-auto space-y-3"
           >
-            <div className="glass-panel p-4 rounded-2xl inline-block">
-              <h2 className="font-bold text-lg">Hello, {user?.firstName || "User"}</h2>
-              <p className="text-sm text-muted-foreground">Hope you are safe today.</p>
+            <div className="glass-panel p-4 rounded-2xl">
+              <h2 className="font-bold text-lg text-foreground">Welcome, {user?.firstName || "User"} 👋</h2>
+              <p className="text-sm text-muted-foreground">Operating in your area - Mumbai, India</p>
+            </div>
+            
+            {/* Nearby Ambulances Quick View */}
+            <div className="glass-panel p-4 rounded-2xl space-y-2 max-w-xs">
+              <p className="text-xs font-bold text-primary uppercase">Nearby Available</p>
+              {nearbyAmbulances.slice(0, 2).map(amb => (
+                <div key={amb.id} className="bg-white/50 p-2 rounded-lg text-xs space-y-1">
+                  <div className="flex items-center justify-between">
+                    <p className="font-semibold text-foreground">{amb.name}</p>
+                    <div className="flex items-center gap-1">
+                      <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                      <span className="font-bold">{amb.rating}</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1 text-muted-foreground">
+                    <Users className="w-3 h-3" /> {amb.driver}
+                  </div>
+                  <div className="flex items-center gap-1 text-green-600 font-bold">
+                    <Clock className="w-3 h-3" /> ETA: {amb.eta}
+                  </div>
+                </div>
+              ))}
             </div>
           </motion.div>
 

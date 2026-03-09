@@ -1,110 +1,236 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* LIGHT MODE */
+:root {
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+
+  /* Automatic computation of border around primary / danger buttons */
+  --opaque-button-border-intensity: -8; /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+
+  --background: 0 0% 100%; /* White */
+  --foreground: 217 32% 17%; /* Dark slate */
+  --border: 220 13% 91%; /* Light gray */
+  --card: 0 0% 100%; /* White */
+  --card-foreground: 217 32% 17%; /* Dark slate */
+  --card-border: 220 13% 91%; /* Light gray */
+  --sidebar: 0 0% 100%; /* White */
+  --sidebar-foreground: 217 32% 17%; /* Dark slate */
+  --sidebar-border: 220 13% 91%; /* Light gray */
+  --sidebar-primary: 210 100% 50%; /* Medical Blue */
+  --sidebar-primary-foreground: 0 0% 100%; /* White */
+  --sidebar-accent: 210 100% 50%; /* Medical Blue */
+  --sidebar-accent-foreground: 0 0% 100%; /* White */
+  --sidebar-ring: 210 100% 50%; /* Medical Blue */
+  --popover: 0 0% 100%; /* White */
+  --popover-foreground: 217 32% 17%; /* Dark slate */
+  --popover-border: 220 13% 91%; /* Light gray */
+  --primary: 210 100% 50%; /* Medical Blue */
+  --primary-foreground: 0 0% 100%; /* White */
+  --secondary: 200 70% 54%; /* Lighter Blue */
+  --secondary-foreground: 0 0% 100%; /* White */
+  --muted: 220 13% 91%; /* Light gray */
+  --muted-foreground: 217 32% 17%; /* Dark slate */
+  --accent: 48 100% 50%; /* Amber */
+  --accent-foreground: 217 32% 17%; /* Dark slate */
+  --destructive: 0 84% 60%; /* Red for emergency */
+  --destructive-foreground: 0 0% 100%; /* White */
+  --input: 220 13% 91%; /* Light gray */
+  --ring: 210 100% 50%; /* Medical Blue */
+  --chart-1: 210 100% 50%; /* Blue */
+  --chart-2: 200 70% 54%; /* Light Blue */
+  --chart-3: 186 100% 50%; /* Cyan */
+  --chart-4: 48 100% 50%; /* Amber */
+  --chart-5: 0 84% 60%; /* Red */
+
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: .5rem; /* 8px */
+  --shadow-2xs: 0px 2px 0px 0px hsl(210 100% 50% / 0.05);
+  --shadow-xs: 0px 2px 0px 0px hsl(210 100% 50% / 0.08);
+  --shadow-sm: 0px 2px 0px 0px hsl(210 100% 50% / 0.05), 0px 1px 2px -1px hsl(210 100% 50% / 0.08);
+  --shadow: 0px 2px 0px 0px hsl(210 100% 50% / 0.05), 0px 1px 2px -1px hsl(210 100% 50% / 0.08);
+  --shadow-md: 0px 2px 0px 0px hsl(210 100% 50% / 0.05), 0px 2px 4px -1px hsl(210 100% 50% / 0.08);
+  --shadow-lg: 0px 2px 0px 0px hsl(210 100% 50% / 0.05), 0px 4px 6px -1px hsl(210 100% 50% / 0.08);
+  --shadow-xl: 0px 2px 0px 0px hsl(210 100% 50% / 0.05), 0px 8px 10px -1px hsl(210 100% 50% / 0.08);
+  --shadow-2xl: 0px 2px 0px 0px hsl(210 100% 50% / 0.05);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+.dark {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  --background: 217 32% 17%; /* Dark slate */
+  --foreground: 0 0% 98%; /* Off white */
+  --border: 217 32% 17%; /* Dark slate */
+  --card: 220 13% 25%; /* Darker gray */
+  --card-foreground: 0 0% 98%; /* Off white */
+  --card-border: 217 32% 17%; /* Dark slate */
+  --sidebar: 217 32% 17%; /* Dark slate */
+  --sidebar-foreground: 0 0% 98%; /* Off white */
+  --sidebar-border: 220 13% 25%; /* Darker gray */
+  --sidebar-primary: 210 100% 50%; /* Medical Blue */
+  --sidebar-primary-foreground: 0 0% 100%; /* White */
+  --sidebar-accent: 210 100% 50%; /* Medical Blue */
+  --sidebar-accent-foreground: 0 0% 100%; /* White */
+  --sidebar-ring: 210 100% 50%; /* Medical Blue */
+  --popover: 220 13% 25%; /* Darker gray */
+  --popover-foreground: 0 0% 98%; /* Off white */
+  --popover-border: 217 32% 17%; /* Dark slate */
+  --primary: 210 100% 50%; /* Medical Blue */
+  --primary-foreground: 0 0% 100%; /* White */
+  --secondary: 200 70% 54%; /* Lighter Blue */
+  --secondary-foreground: 0 0% 100%; /* White */
+  --muted: 220 13% 25%; /* Darker gray */
+  --muted-foreground: 0 0% 75%; /* Light gray */
+  --accent: 48 100% 50%; /* Amber */
+  --accent-foreground: 217 32% 17%; /* Dark slate */
+  --destructive: 0 84% 60%; /* Red for emergency */
+  --destructive-foreground: 0 0% 100%; /* White */
+  --input: 217 32% 17%; /* Dark slate */
+  --ring: 210 100% 50%; /* Medical Blue */
+  --chart-1: 210 100% 50%; /* Blue */
+  --chart-2: 200 70% 54%; /* Light Blue */
+  --chart-3: 186 100% 50%; /* Cyan */
+  --chart-4: 48 100% 50%; /* Amber */
+  --chart-5: 0 84% 60%; /* Red */
+
+  --shadow-2xs: 0px 2px 0px 0px hsl(210 100% 50% / 0.1);
+  --shadow-xs: 0px 2px 0px 0px hsl(210 100% 50% / 0.15);
+  --shadow-sm: 0px 2px 0px 0px hsl(210 100% 50% / 0.1), 0px 1px 2px -1px hsl(210 100% 50% / 0.15);
+  --shadow: 0px 2px 0px 0px hsl(210 100% 50% / 0.1), 0px 1px 2px -1px hsl(210 100% 50% / 0.15);
+  --shadow-md: 0px 2px 0px 0px hsl(210 100% 50% / 0.1), 0px 2px 4px -1px hsl(210 100% 50% / 0.15);
+  --shadow-lg: 0px 2px 0px 0px hsl(210 100% 50% / 0.1), 0px 4px 6px -1px hsl(210 100% 50% / 0.15);
+  --shadow-xl: 0px 2px 0px 0px hsl(210 100% 50% / 0.1), 0px 8px 10px -1px hsl(210 100% 50% / 0.15);
+  --shadow-2xl: 0px 2px 0px 0px hsl(210 100% 50% / 0.1);
+}
+
 @layer base {
-  :root {
-    --font-sans: 'Plus Jakarta Sans', sans-serif;
-
-    /* Clean Medical / App Theme */
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-
-    /* Brand Primary - Trustworthy Medical Blue */
-    --primary: 214 96% 49%;
-    --primary-foreground: 210 40% 98%;
-
-    /* Secondary */
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    /* Muted */
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    /* Accent */
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    /* Destructive - Emergency Red */
-    --destructive: 348 83% 47%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 214 96% 49%;
-
-    --radius: 1rem;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 100% 60%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 348 83% 47%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+  * {
+    @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/20;
-    font-family: var(--font-sans);
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-sans);
-    @apply font-bold tracking-tight;
+    @apply font-sans antialiased bg-background text-foreground;
   }
 }
 
 @layer utilities {
-  .bg-grid-pattern {
-    background-size: 40px 40px;
-    background-image: 
-      linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
   }
-  
-  .glass-panel {
-    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
-  }
-  
-  .emergency-pulse {
-    animation: emergencyPulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
-  }
-}
 
-@keyframes emergencyPulse {
-  0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.4); }
-  70% { box-shadow: 0 0 0 20px rgba(225, 29, 72, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  .no-default-hover-elevate {}
+  .no-default-active-elevate {}
+
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-white/20;
+  }
+
+  .emergency-pulse {
+    animation: emergency-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes emergency-pulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+    }
+  }
+
+  .gradient-blue-to-cyan {
+    background: linear-gradient(135deg, hsl(210 100% 50%) 0%, hsl(186 100% 50%) 100%);
+  }
 }
