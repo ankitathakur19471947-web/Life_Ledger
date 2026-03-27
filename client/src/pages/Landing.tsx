@@ -1,140 +1,267 @@
 import { Button } from "@/components/ui/button";
-import { Activity, Clock, ShieldCheck, HeartPulse } from "lucide-react";
+import { Activity, HeartPulse, Shield, Clock, Star, Phone, ChevronDown, Ambulance, Users, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
+
+const STATS = [
+  { label: "Cities Covered", value: "15+" },
+  { label: "Response Time", value: "8 min" },
+  { label: "Happy Families", value: "50K+" },
+  { label: "Ambulances", value: "500+" },
+];
+
+const SERVICES = [
+  {
+    title: "Basic Life Support",
+    desc: "Equipped for non-critical emergencies, patient transfers and routine medical transport.",
+    color: "from-blue-500 to-blue-700",
+    bg: "https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=600&auto=format&fit=crop&q=80",
+  },
+  {
+    title: "ICU Ambulance",
+    desc: "Advanced life support with full ICU setup, ventilators, and critical care specialists.",
+    color: "from-red-500 to-red-700",
+    bg: "https://images.unsplash.com/photo-1612531386530-97286d97c2d2?w=600&auto=format&fit=crop&q=80",
+  },
+  {
+    title: "Cardiac Care",
+    desc: "12-lead ECG, defibrillator, cardiac monitors — for heart emergencies.",
+    color: "from-orange-500 to-red-600",
+    bg: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=600&auto=format&fit=crop&q=80",
+  },
+  {
+    title: "Neonatal / Baby",
+    desc: "Incubators, neonatal ventilators, warmers — for newborns and premature infants.",
+    color: "from-pink-400 to-purple-600",
+    bg: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&auto=format&fit=crop&q=80",
+  },
+];
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white flex flex-col font-sans">
-      <header className="h-20 border-b border-border/50 flex items-center justify-between px-6 lg:px-12 bg-white/80 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-destructive to-orange-600 flex items-center justify-center shadow-lg shadow-destructive/20 text-white">
-            <Activity className="w-6 h-6" />
-          </div>
-          <span className="font-bold text-2xl tracking-tight text-foreground">LifeLine</span>
-        </div>
-        <Button 
-          onClick={() => window.location.href = "/api/login"}
-          className="font-semibold px-8 rounded-full shadow-lg hover:shadow-xl transition-all bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-700"
-        >
-          Login / Sign Up
-        </Button>
-      </header>
+    <div className="min-h-screen font-sans overflow-x-hidden">
 
-      <main className="flex-1 pt-20">
-        <section className="relative overflow-hidden pt-20 pb-32 lg:pt-32 lg:pb-48 px-6 lg:px-12">
-          <div className="absolute inset-0 bg-gradient-to-b from-blue-50/80 via-blue-100/30 to-white -z-10" />
-          
-          <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div 
+      {/* ──────────── HERO SECTION with full-screen background ──────────── */}
+      <section className="relative min-h-screen flex flex-col">
+        {/* Background image */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1612531386530-97286d97c2d2?w=1920&auto=format&fit=crop&q=80"
+            alt="Ambulance hero"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-blue-900/80" />
+        </div>
+
+        {/* Navbar */}
+        <header className="relative z-20 flex items-center justify-between px-6 lg:px-16 py-5">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-orange-600 flex items-center justify-center shadow-lg text-white">
+              <Activity className="w-6 h-6" />
+            </div>
+            <span className="font-extrabold text-2xl text-white tracking-tight">LifeLine</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <a href="tel:102" className="hidden sm:flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium transition-colors">
+              <Phone className="w-4 h-4" /> Emergency: 102
+            </a>
+            <Button
+              onClick={() => window.location.href = "/api/login"}
+              className="bg-white text-blue-700 hover:bg-blue-50 font-bold px-6 rounded-full shadow-xl"
+            >
+              Login / Sign Up
+            </Button>
+          </div>
+        </header>
+
+        {/* Hero Content */}
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 pb-24 pt-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="max-w-3xl mx-auto space-y-6"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/20 border border-red-500/30 text-red-300 font-semibold text-sm backdrop-blur-sm">
+              <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse" />
+              24/7 Emergency Ambulance Response
+            </div>
+
+            <h1 className="text-5xl lg:text-7xl font-black text-white leading-tight">
+              Every Second<br />
+              <span className="bg-gradient-to-r from-red-400 via-orange-400 to-yellow-400 bg-clip-text text-transparent">
+                Saves a Life
+              </span>
+            </h1>
+
+            <p className="text-xl text-white/80 leading-relaxed max-w-2xl mx-auto">
+              Book ICU, Cardiac, Basic, or Neonatal ambulance instantly. AI-powered dispatch. 
+              Real-time GPS tracking. Certified medical staff.
+            </p>
+
+            {/* CTA */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+              <Button
+                onClick={() => window.location.href = "/api/login"}
+                size="lg"
+                className="bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 text-white text-lg h-16 px-10 rounded-full shadow-2xl shadow-red-500/40 font-bold border-2 border-red-400/40 hover:-translate-y-1 transition-all"
+              >
+                <HeartPulse className="w-6 h-6 mr-2 animate-pulse" />
+                Book Emergency Now
+              </Button>
+              <a href="tel:102">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="text-white border-white/40 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-lg h-16 px-10 rounded-full font-bold"
+                >
+                  <Phone className="w-5 h-5 mr-2" />
+                  Call 102
+                </Button>
+              </a>
+            </div>
+
+            {/* Stats bar */}
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="space-y-8"
+              transition={{ delay: 0.4, duration: 0.6 }}
+              className="grid grid-cols-4 gap-4 mt-10 pt-8 border-t border-white/20"
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-destructive/10 text-destructive font-semibold text-sm">
-                <span className="w-2 h-2 rounded-full bg-destructive animate-pulse" />
-                Emergency Response App
-              </div>
-              <h1 className="text-5xl lg:text-7xl font-extrabold tracking-tight text-foreground leading-[1.1]">
-                Emergency  <br/>
-                <span className="bg-gradient-to-r from-destructive via-orange-600 to-destructive bg-clip-text text-transparent">Ambulance. Fast.</span>
-              </h1>
-              <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-lg">
-                Book an ICU, Cardiac, or Basic life support ambulance instantly. Real-time tracking and AI-powered recommendations for critical care.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button 
-                  onClick={() => window.location.href = "/api/login"}
-                  size="lg" 
-                  className="bg-gradient-to-r from-destructive to-orange-600 hover:from-destructive/90 hover:to-orange-700 text-white text-lg h-14 px-8 rounded-full shadow-xl shadow-destructive/40 hover:-translate-y-1 transition-all font-bold border-2 border-destructive/50"
-                >
-                  <HeartPulse className="w-5 h-5 mr-2 animate-pulse" />
-                  Book Now - Lives Depend On It
-                </Button>
-              </div>
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative lg:h-[600px] rounded-3xl overflow-hidden shadow-2xl shadow-black/10 border border-border/50"
-            >
-              {/* landing page hero medical ambulance team */}
-              <img 
-                src="https://pixabay.com/get/gfe3e380ffdeb8db5d92c094cee031e47a70765ee76cd374d803c04c5566f727ea1fa69599884dd1d054cc4fb627d2a8ec345670e9d63ee5ec8494672764b3da6_1280.jpg" 
-                alt="Ambulance Response Team" 
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-              
-              {/* Floating feature card */}
-              <div className="absolute bottom-8 left-8 right-8 bg-white/95 backdrop-blur-lg p-6 rounded-2xl shadow-2xl border border-white/30">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center shrink-0 shadow-lg">
-                      <Clock className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-gray-900 text-lg">Avg ETA: 8 Minutes</h3>
-                      <p className="text-sm text-gray-600">Nearest vehicle dispatched in seconds</p>
-                    </div>
-                  </div>
-                  <div className="h-px bg-gradient-to-r from-transparent via-blue-300 to-transparent" />
-                  <div className="grid grid-cols-2 gap-3 text-sm">
-                    <div className="text-center"><p className="font-bold text-primary text-lg">24/7</p><p className="text-gray-600">Available</p></div>
-                    <div className="text-center"><p className="font-bold text-primary text-lg">ICU+ Staff</p><p className="text-gray-600">Ready</p></div>
-                  </div>
+              {STATS.map((s) => (
+                <div key={s.label} className="text-center">
+                  <p className="text-2xl lg:text-3xl font-black text-white">{s.value}</p>
+                  <p className="text-xs lg:text-sm text-white/60 mt-1">{s.label}</p>
                 </div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        <section className="py-24 bg-white px-6 lg:px-12 border-t border-blue-100">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl lg:text-4xl font-bold text-gradient-blue-to-cyan">Why Choose LifeLine?</h2>
-              <p className="mt-4 text-muted-foreground text-lg">The fastest, smartest emergency ambulance service.</p>
-            </div>
-            
-            <div className="grid md:grid-cols-3 gap-6">
-              {[
-                { icon: Activity, title: "AI-Powered Matching", desc: "Smart AI analyzes patient condition and recommends perfect ambulance type, equipment & certified medical staff." },
-                { icon: Clock, title: "Live GPS Tracking", desc: "Track your ambulance in real-time on the map. Get instant ETAs and share location with destination hospitals." },
-                { icon: ShieldCheck, title: "Verified Staff & Gear", desc: "All drivers and medics certified. ICU, Cardiac, Neonatal specialists. Full emergency equipment ready." }
-              ].map((feature, i) => (
-                <motion.div 
-                  key={i}
-                  initial={{ y: 10, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  transition={{ duration: 0.4, delay: i * 0.1 }}
-                  viewport={{ once: true }}
-                  className="p-8 rounded-3xl bg-gradient-to-br from-blue-50 to-cyan-50 border-2 border-blue-200/50 hover:border-blue-300 hover:shadow-xl transition-all duration-300 group"
-                >
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/20 to-blue-400/20 text-primary flex items-center justify-center mb-6 group-hover:shadow-lg transition-all">
-                    <feature.icon className="w-7 h-7" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">{feature.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{feature.desc}</p>
-                </motion.div>
               ))}
-            </div>
+            </motion.div>
+          </motion.div>
+        </div>
 
-            <motion.div 
+        {/* Scroll indicator */}
+        <motion.div
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 text-white/60"
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          <ChevronDown className="w-8 h-8" />
+        </motion.div>
+      </section>
+
+      {/* ──────────── SERVICES / AMBULANCE TYPES ──────────── */}
+      <section className="py-20 bg-gray-50 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-black text-gray-900">Our Fleet & Services</h2>
+            <p className="text-lg text-gray-500 mt-3">Specialized ambulances for every emergency</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {SERVICES.map((s, i) => (
+              <motion.div
+                key={i}
+                initial={{ y: 20, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                viewport={{ once: true }}
+                className="group relative rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer hover:-translate-y-2"
+                style={{ minHeight: "280px" }}
+              >
+                <img src={s.bg} alt={s.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className={`absolute inset-0 bg-gradient-to-t ${s.color} opacity-80`} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
+                  <h3 className="font-bold text-lg">{s.title}</h3>
+                  <p className="text-sm text-white/80 mt-1 leading-snug">{s.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ──────────── WHY LIFELINE BANNER ──────────── */}
+      <section className="relative py-24 px-6">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=1920&auto=format&fit=crop&q=80"
+            alt="Medical team"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-blue-900/85" />
+        </div>
+        <div className="relative z-10 max-w-5xl mx-auto grid md:grid-cols-3 gap-10 text-center text-white">
+          {[
+            { icon: Clock, label: "8 Min Average ETA", sub: "Fastest response in your city" },
+            { icon: Shield, label: "AI-Powered Dispatch", sub: "Right ambulance, right equipment" },
+            { icon: Star, label: "5-Star Rated Drivers", sub: "Certified & background-checked" },
+          ].map((f, i) => (
+            <motion.div
+              key={i}
               initial={{ y: 20, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6 }}
+              transition={{ delay: i * 0.15 }}
               viewport={{ once: true }}
-              className="mt-16 p-8 rounded-3xl bg-gradient-to-r from-blue-600/10 via-cyan-600/10 to-blue-600/10 border-2 border-blue-200/50 text-center"
+              className="flex flex-col items-center gap-4"
             >
-              <h3 className="text-2xl font-bold mb-2 text-primary">Operating in 15+ Cities</h3>
-              <p className="text-muted-foreground text-lg">Mumbai, Delhi, Bangalore, Hyderabad, Pune, Ahmedabad, and more coming soon.</p>
+              <div className="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center">
+                <f.icon className="w-8 h-8 text-blue-300" />
+              </div>
+              <h3 className="text-xl font-bold">{f.label}</h3>
+              <p className="text-white/70">{f.sub}</p>
             </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* ──────────── CITIES / COVERAGE ──────────── */}
+      <section className="py-20 bg-white px-6">
+        <div className="max-w-5xl mx-auto text-center">
+          <h2 className="text-3xl lg:text-4xl font-black text-gray-900 mb-4">Serving 15+ Cities</h2>
+          <p className="text-gray-500 mb-10 text-lg">Available across India's top metros and tier-2 cities</p>
+          <div className="flex flex-wrap gap-3 justify-center">
+            {["Mumbai", "Delhi", "Bangalore", "Hyderabad", "Pune", "Ahmedabad", "Chennai", "Kolkata", "Jaipur", "Surat", "Nagpur", "Lucknow"].map(city => (
+              <span key={city} className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-50 border-2 border-blue-200 text-blue-700 font-semibold hover:bg-blue-100 transition-colors cursor-pointer">
+                <MapPin className="w-4 h-4" /> {city}
+              </span>
+            ))}
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
+
+      {/* ──────────── FINAL CTA ──────────── */}
+      <section className="relative py-24 px-6">
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=1920&auto=format&fit=crop&q=80"
+            alt="Emergency CTA"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-red-800/90 to-orange-700/90" />
+        </div>
+        <div className="relative z-10 max-w-3xl mx-auto text-center text-white">
+          <Ambulance className="w-16 h-16 mx-auto mb-6 text-orange-300" />
+          <h2 className="text-4xl lg:text-5xl font-black mb-4">Ready When You Need Us</h2>
+          <p className="text-xl text-white/80 mb-8">One tap to book. Track live. Arrive safe.</p>
+          <Button
+            onClick={() => window.location.href = "/api/login"}
+            size="lg"
+            className="bg-white text-red-700 hover:bg-red-50 text-xl h-16 px-12 rounded-full font-black shadow-2xl hover:-translate-y-1 transition-all"
+          >
+            <HeartPulse className="w-6 h-6 mr-2" />
+            Get Started — It's Free
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-8 px-6 text-center">
+        <div className="flex items-center justify-center gap-3 mb-3">
+          <div className="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center">
+            <Activity className="w-5 h-5" />
+          </div>
+          <span className="font-bold text-lg">LifeLine Ambulance</span>
+        </div>
+        <p className="text-gray-400 text-sm">© 2026 LifeLine. Emergency Helpline: <a href="tel:102" className="text-blue-400">102</a></p>
+      </footer>
     </div>
   );
 }
