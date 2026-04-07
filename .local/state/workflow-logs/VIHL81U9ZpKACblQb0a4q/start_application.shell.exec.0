@@ -1,0 +1,210 @@
+[1G[0K⠙[1G[0K
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K⠙[1G[0K5:53:13 AM [express] serving on port 5000
+
+A PostCSS plugin did not pass the `from` option to `postcss.parse`. This may cause imported assets to be incorrectly transformed. If you've recently added a PostCSS plugin that raised this warning, please contact the package author to fix the issue.
+5:53:21 AM [express] GET /api/auth/user 401 in 2ms :: {"message":"Unauthorized"}
+5:53:34 AM [express] GET /api/login 302 in 22ms
+5:53:50 AM [express] GET /api/callback 302 in 209ms
+5:53:54 AM [express] GET /api/auth/user 200 in 8ms :: {"id":"42251192","email":"ankitathakur19471947@gmail.com","firstName":"Ankita","lastName":"Thakur","profileImageUrl":null,"createdAt":"2026-03-09T10:24:55.495Z","updatedAt":"2026-03-27T05:53:50.547Z"}
+5:56:47 AM [express] GET /api/auth/user 304 in 15ms :: {"id":"42251192","email":"ankitathakur19471947@gmail.com","firstName":"Ankita","lastName":"Thakur","profileImageUrl":null,"createdAt":"2026-03-09T10:24:55.495Z","updatedAt":"2026-03-27T05:53:50.547Z"}
+5:59:59 AM [express] POST /api/bookings 201 in 70ms :: {"id":5,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Lilavati Hospital","dropoffAddress":"Max Healthcare","patientCondition":"","ambulanceType":"Basic","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":2304,"paymentMethod":null,"createdAt":"2026-03-27T05:59:59.007Z"}
+5:59:59 AM [express] GET /api/bookings/5 200 in 8ms :: {"id":5,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Lilavati Hospital","dropoffAddress":"Max Healthcare","patientCondition":"","ambulanceType":"Basic","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":2304,"paymentMethod":null,"createdAt":"2026-03-27T05:59:59.007Z"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m6:00:09 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Landing.tsx, /src/index.css[22m
+6:00:32 AM [express] GET /api/bookings 200 in 28ms :: [{"id":1,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"gfghgg","dropoffAddress":"hjhjh","patientCondition":"","ambulanceType":"ICU","medicalStaff":[],"equipment":[],"status":"active","scheduledFor":null,"totalPrice":4914,"paymentMethod":null,"createdAt":"2026-03-09T10:28:49.494Z"},{"id":2,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"gvhg","dropoffAddress":"ggh","patientCondition":"","ambulanceType":"Basic","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":4627,"paymentMethod":null,"createdAt":"2026-03-09T10:33:51.388Z"},{"id":3,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Lilavati Hospital","dropoffAddress":"Apollo Hospital","patientCondition":"","ambulanceType":"Neonatal","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":5444,"paymentMethod":null,"createdAt":"2026-03-09T10:36:30.338Z"},{"id":4,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Lilavati Hospital","dropoffAddress":"Apollo Hospital","patientCondition":"","ambulanceType":"Basic","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":1403,"paymentMethod":null,"createdAt":"2026-03-09T10:59:59.307Z"},{"id":5,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Lilavati Hospital","dropoffAddress":"Max Healthcare","patientCondition":"","ambulanceType":"Basic","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":2304,"paymentMethod":null,"createdAt":"2026-03-27T05:59:59.007Z"}]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m6:00:53 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Home.tsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m6:01:22 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/MapUI.tsx[22m
+[2m6:01:24 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [33mhmr invalidate [39m[2m/src/components/MapUI.tsx[22m Could not Fast Refresh (new export)
+[2m6:01:24 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Home.tsx, /src/pages/ActiveBooking.tsx, /src/pages/BookingFlow.tsx[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m6:02:35 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/BookingFlow.tsx, /src/index.css[22m
+6:03:09 AM [express] GET /api/auth/user 304 in 25ms :: {"id":"42251192","email":"ankitathakur19471947@gmail.com","firstName":"Ankita","lastName":"Thakur","profileImageUrl":null,"createdAt":"2026-03-09T10:24:55.495Z","updatedAt":"2026-03-27T05:53:50.547Z"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m6:04:08 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Admin.tsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m6:04:47 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/ActiveBooking.tsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m6:04:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m6:05:08 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/AppLayout.tsx[22m

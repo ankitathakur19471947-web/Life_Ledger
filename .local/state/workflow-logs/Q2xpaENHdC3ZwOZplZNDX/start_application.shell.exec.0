@@ -1,0 +1,73 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K6:05:58 AM [express] serving on port 5000
+
+A PostCSS plugin did not pass the `from` option to `postcss.parse`. This may cause imported assets to be incorrectly transformed. If you've recently added a PostCSS plugin that raised this warning, please contact the package author to fix the issue.
+6:06:00 AM [express] GET /api/auth/user 401 in 2ms :: {"message":"Unauthorized"}
+6:06:05 AM [express] GET /api/auth/user 304 in 6ms :: {"id":"42251192","email":"ankitathakur19471947@gmail.com","firstName":"Ankita","lastName":"Thakur","profileImageUrl":null,"createdAt":"2026-03-09T10:24:55.495Z","updatedAt":"2026-03-27T05:53:50.547Z"}
+6:11:45 AM [express] GET /api/logout 302 in 44ms
+6:11:49 AM [express] GET /api/auth/user 401 in 4ms :: {"message":"Unauthorized"}
+6:12:12 AM [express] GET /api/login 302 in 16ms
+6:12:20 AM [express] GET /api/callback 302 in 167ms
+6:12:24 AM [express] GET /api/auth/user 200 in 6ms :: {"id":"42251192","email":"ankitathakur19471947@gmail.com","firstName":"Ankita","lastName":"Thakur","profileImageUrl":null,"createdAt":"2026-03-09T10:24:55.495Z","updatedAt":"2026-03-27T06:12:20.611Z"}
+6:12:42 AM [express] POST /api/ai/recommend-ambulance 200 in 2859ms :: {"recommendedType":"ICU","reason":"Difficulty breathing may require advanced airway support, continuous monitoring, and rapid escalation if respiratory failure occurs.","suggestedEquipment":["Oxygen Cylinder","Ventilator","Cardiac Monitor","Stretcher"],"suggestedStaff":["Doctor","Paramedic","Nurse"]}
+6:12:45 AM [express] POST /api/bookings 201 in 21ms :: {"id":6,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Fortis Hospital, Mulund","dropoffAddress":"Apollo Hospital, Navi Mumbai","patientCondition":"Difficulty Breathing","ambulanceType":"Basic","medicalStaff":["Doctor","Paramedic","Nurse"],"equipment":["Oxygen Cylinder","Ventilator","Cardiac Monitor","Stretcher"],"status":"pending","scheduledFor":null,"totalPrice":5860,"paymentMethod":null,"createdAt":"2026-03-27T06:12:45.904Z"}
+6:12:46 AM [express] GET /api/bookings/6 200 in 6ms :: {"id":6,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Fortis Hospital, Mulund","dropoffAddress":"Apollo Hospital, Navi Mumbai","patientCondition":"Difficulty Breathing","ambulanceType":"Basic","medicalStaff":["Doctor","Paramedic","Nurse"],"equipment":["Oxygen Cylinder","Ventilator","Cardiac Monitor","Stretcher"],"status":"pending","scheduledFor":null,"totalPrice":5860,"paymentMethod":null,"createdAt":"2026-03-27T06:12:45.904Z"}
+6:13:53 AM [express] GET /api/bookings 200 in 28ms :: [{"id":1,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"gfghgg","dropoffAddress":"hjhjh","patientCondition":"","ambulanceType":"ICU","medicalStaff":[],"equipment":[],"status":"active","scheduledFor":null,"totalPrice":4914,"paymentMethod":null,"createdAt":"2026-03-09T10:28:49.494Z"},{"id":2,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"gvhg","dropoffAddress":"ggh","patientCondition":"","ambulanceType":"Basic","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":4627,"paymentMethod":null,"createdAt":"2026-03-09T10:33:51.388Z"},{"id":3,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Lilavati Hospital","dropoffAddress":"Apollo Hospital","patientCondition":"","ambulanceType":"Neonatal","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":5444,"paymentMethod":null,"createdAt":"2026-03-09T10:36:30.338Z"},{"id":4,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Lilavati Hospital","dropoffAddress":"Apollo Hospital","patientCondition":"","ambulanceType":"Basic","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":1403,"paymentMethod":null,"createdAt":"2026-03-09T10:59:59.307Z"},{"id":5,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Lilavati Hospital","dropoffAddress":"Max Healthcare","patientCondition":"","ambulanceType":"Basic","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":2304,"paymentMethod":null,"createdAt":"2026-03-27T05:59:59.007Z"},{"id":6,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Fortis Hospital, Mulund","dropoffAddress":"Apollo Hospital, Navi Mumbai","patientCondition":"Difficulty Breathing","ambulanceType":"Basic","medicalStaff":["Doctor","Paramedic","Nurse"],"equipment":["Oxygen Cylinder","Ventilator","Cardiac Monitor","Stretcher"],"status":"pending","scheduledFor":null,"totalPrice":5860,"paymentMethod":null,"createdAt":"2026-03-27T06:12:45.904Z"}]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m6:20:28 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Admin.tsx, /src/pages/ActiveBooking.tsx, /src/pages/BookingFlow.tsx[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m6:20:59 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Admin.tsx, /src/pages/ActiveBooking.tsx, /src/pages/BookingFlow.tsx[22m [33m(x2)[39m
+6:22:00 AM [express] GET /api/bookings 304 in 42ms :: [{"id":1,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"gfghgg","dropoffAddress":"hjhjh","patientCondition":"","ambulanceType":"ICU","medicalStaff":[],"equipment":[],"status":"active","scheduledFor":null,"totalPrice":4914,"paymentMethod":null,"createdAt":"2026-03-09T10:28:49.494Z"},{"id":2,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"gvhg","dropoffAddress":"ggh","patientCondition":"","ambulanceType":"Basic","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":4627,"paymentMethod":null,"createdAt":"2026-03-09T10:33:51.388Z"},{"id":3,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Lilavati Hospital","dropoffAddress":"Apollo Hospital","patientCondition":"","ambulanceType":"Neonatal","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":5444,"paymentMethod":null,"createdAt":"2026-03-09T10:36:30.338Z"},{"id":4,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Lilavati Hospital","dropoffAddress":"Apollo Hospital","patientCondition":"","ambulanceType":"Basic","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":1403,"paymentMethod":null,"createdAt":"2026-03-09T10:59:59.307Z"},{"id":5,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Lilavati Hospital","dropoffAddress":"Max Healthcare","patientCondition":"","ambulanceType":"Basic","medicalStaff":[],"equipment":[],"status":"pending","scheduledFor":null,"totalPrice":2304,"paymentMethod":null,"createdAt":"2026-03-27T05:59:59.007Z"},{"id":6,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Fortis Hospital, Mulund","dropoffAddress":"Apollo Hospital, Navi Mumbai","patientCondition":"Difficulty Breathing","ambulanceType":"Basic","medicalStaff":["Doctor","Paramedic","Nurse"],"equipment":["Oxygen Cylinder","Ventilator","Cardiac Monitor","Stretcher"],"status":"pending","scheduledFor":null,"totalPrice":5860,"paymentMethod":null,"createdAt":"2026-03-27T06:12:45.904Z"}]
+6:22:00 AM [express] GET /api/auth/user 304 in 36ms :: {"id":"42251192","email":"ankitathakur19471947@gmail.com","firstName":"Ankita","lastName":"Thakur","profileImageUrl":null,"createdAt":"2026-03-09T10:24:55.495Z","updatedAt":"2026-03-27T06:12:20.611Z"}
+6:22:10 AM [express] POST /api/ai/recommend-ambulance 200 in 2022ms :: {"recommendedType":"Cardiac","reason":"Cardiac arrest requires immediate advanced cardiac life support, continuous monitoring, and defibrillation capability during transport.","suggestedEquipment":["Defibrillator","Cardiac Monitor","Ventilator","Oxygen Cylinder","Stretcher"],"suggestedStaff":["Doctor","Paramedic","Nurse"]}
+6:22:13 AM [express] POST /api/bookings 201 in 20ms :: {"id":7,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Fortis Hospital, Mulund","dropoffAddress":"Apollo Hospital, Navi Mumbai","patientCondition":"Cardiac Arrest","ambulanceType":"Cardiac","medicalStaff":["Doctor","Paramedic","Nurse"],"equipment":["Defibrillator","Cardiac Monitor","Ventilator","Oxygen Cylinder","Stretcher"],"status":"pending","scheduledFor":null,"totalPrice":1548,"paymentMethod":null,"createdAt":"2026-03-27T06:22:13.699Z"}
+6:22:14 AM [express] GET /api/bookings/7 200 in 7ms :: {"id":7,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Fortis Hospital, Mulund","dropoffAddress":"Apollo Hospital, Navi Mumbai","patientCondition":"Cardiac Arrest","ambulanceType":"Cardiac","medicalStaff":["Doctor","Paramedic","Nurse"],"equipment":["Defibrillator","Cardiac Monitor","Ventilator","Oxygen Cylinder","Stretcher"],"status":"pending","scheduledFor":null,"totalPrice":1548,"paymentMethod":null,"createdAt":"2026-03-27T06:22:13.699Z"}
+6:22:21 AM [express] PATCH /api/bookings/7 200 in 10ms :: {"id":7,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Fortis Hospital, Mulund","dropoffAddress":"Apollo Hospital, Navi Mumbai","patientCondition":"Cardiac Arrest","ambulanceType":"Cardiac","medicalStaff":["Doctor","Paramedic","Nurse"],"equipment":["Defibrillator","Cardiac Monitor","Ventilator","Oxygen Cylinder","Stretcher"],"status":"cancelled","scheduledFor":null,"totalPrice":1548,"paymentMethod":null,"createdAt":"2026-03-27T06:22:13.699Z"}
+6:22:22 AM [express] GET /api/bookings/7 200 in 8ms :: {"id":7,"userId":"42251192","ambulanceId":null,"pickupHospitalId":null,"dropoffHospitalId":null,"pickupAddress":"Fortis Hospital, Mulund","dropoffAddress":"Apollo Hospital, Navi Mumbai","patientCondition":"Cardiac Arrest","ambulanceType":"Cardiac","medicalStaff":["Doctor","Paramedic","Nurse"],"equipment":["Defibrillator","Cardiac Monitor","Ventilator","Oxygen Cylinder","Stretcher"],"status":"cancelled","scheduledFor":null,"totalPrice":1548,"paymentMethod":null,"createdAt":"2026-03-27T06:22:13.699Z"}

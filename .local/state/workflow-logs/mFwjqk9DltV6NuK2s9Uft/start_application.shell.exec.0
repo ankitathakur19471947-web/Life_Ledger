@@ -1,0 +1,38 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0Kerror: column "specialty" does not exist
+    at [90m/home/runner/workspace/[39mnode_modules/[4mpg-pool[24m/index.js:45:11
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async <anonymous> [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/node-postgres/session.ts:104:19[90m)[39m
+    at async DatabaseStorage.getHospitals [90m(/home/runner/workspace/[39mserver/storage.ts:41:12[90m)[39m
+    at async seedDatabase [90m(/home/runner/workspace/[39mserver/routes.ts:10:29[90m)[39m {
+  length: [33m109[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'42703'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [32m'55'[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [32m'parse_relation.c'[39m,
+  line: [32m'3727'[39m,
+  routine: [32m'errorMissingColumn'[39m
+}
+7:44:18 AM [express] serving on port 5000
+
+A PostCSS plugin did not pass the `from` option to `postcss.parse`. This may cause imported assets to be incorrectly transformed. If you've recently added a PostCSS plugin that raised this warning, please contact the package author to fix the issue.
+7:44:25 AM [express] GET /api/auth/user 401 in 8ms :: {"message":"Unauthorized"}
+7:45:41 AM [express] GET /api/login 302 in 51ms
+7:45:54 AM [express] GET /api/callback 302 in 20ms
+7:45:54 AM [express] GET /api/login 302 in 8ms
+7:46:11 AM [express] GET /api/callback 302 in 181ms
+7:46:15 AM [express] GET /api/auth/user 200 in 14ms :: {"id":"42251192","email":"ankitathakur19471947@gmail.com","firstName":"Ankita","lastName":"Thakur","profileImageUrl":null,"createdAt":"2026-03-09T10:24:55.495Z","updatedAt":"2026-03-29T07:46:11.333Z"}
+7:48:23 AM [express] POST /api/ai/recommend-ambulance 200 in 2530ms :: {"recommendedType":"Basic","reason":"Pregnancy without any stated complications is typically stable and can be safely transported with basic life support capability, focusing on safe positioning, monitoring, and rapid transfer if needed.","suggestedEquipment":["Oxygen Cylinder","Stretcher"],"suggestedStaff":["Paramedic","Nurse"]}

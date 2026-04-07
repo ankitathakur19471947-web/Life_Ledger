@@ -1,0 +1,9 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K6:05:15 AM [express] serving on port 5000
+
+A PostCSS plugin did not pass the `from` option to `postcss.parse`. This may cause imported assets to be incorrectly transformed. If you've recently added a PostCSS plugin that raised this warning, please contact the package author to fix the issue.
+6:05:22 AM [express] GET /api/auth/user 401 in 2ms :: {"message":"Unauthorized"}
+6:05:24 AM [express] GET /api/auth/user 304 in 17ms :: {"id":"42251192","email":"ankitathakur19471947@gmail.com","firstName":"Ankita","lastName":"Thakur","profileImageUrl":null,"createdAt":"2026-03-09T10:24:55.495Z","updatedAt":"2026-03-27T05:53:50.547Z"}
